@@ -42,6 +42,7 @@ No modules.
 | <a name="input_cloud_init_datastore_id"></a> [cloud\_init\_datastore\_id](#input\_cloud\_init\_datastore\_id) | The datastore ID for the cloud-init disk. | `string` | `null` | no |
 | <a name="input_cpu_cores"></a> [cpu\_cores](#input\_cpu\_cores) | The number of CPU cores to assign. | `number` | n/a | yes |
 | <a name="input_cpu_type"></a> [cpu\_type](#input\_cpu\_type) | The CPU type. | `string` | `"x86-64-v2-AES"` | no |
+| <a name="input_create_network_device"></a> [create\_network\_device](#input\_create\_network\_device) | Whether to create a default network device. | `bool` | `true` | no |
 | <a name="input_custom_user_cloud_init"></a> [custom\_user\_cloud\_init](#input\_custom\_user\_cloud\_init) | Custom user cloud-init in HCL format to be merged with the defaults. | `map(any)` | `{}` | no |
 | <a name="input_custom_user_cloud_init_enabled"></a> [custom\_user\_cloud\_init\_enabled](#input\_custom\_user\_cloud\_init\_enabled) | Whether to enable custom user cloud-init snippet file. | `bool` | `true` | no |
 | <a name="input_datastore_id"></a> [datastore\_id](#input\_datastore\_id) | The datastore ID for all disks. This includes the root disk, EFI disk, and any additional disks. If a datastore ID is specified for a specific resource, that datastore ID will be used instead. | `string` | `"local-lvm"` | no |
@@ -80,7 +81,7 @@ No modules.
 | <a name="input_memory"></a> [memory](#input\_memory) | The amount of memory to assign (in MiB). | `number` | n/a | yes |
 | <a name="input_memory_ballooning"></a> [memory\_ballooning](#input\_memory\_ballooning) | Whether to enable memory ballooning. | `bool` | `true` | no |
 | <a name="input_name"></a> [name](#input\_name) | The name of the virtual machine. | `string` | n/a | yes |
-| <a name="input_network_bridge"></a> [network\_bridge](#input\_network\_bridge) | The network bridge. | `string` | n/a | yes |
+| <a name="input_network_bridge"></a> [network\_bridge](#input\_network\_bridge) | The network bridge. | `string` | `"vmbr0"` | no |
 | <a name="input_network_firewall_enabled"></a> [network\_firewall\_enabled](#input\_network\_firewall\_enabled) | Whether to enable the firewall on the network interface. | `bool` | `true` | no |
 | <a name="input_network_mac_address"></a> [network\_mac\_address](#input\_network\_mac\_address) | The MAC address. | `string` | `null` | no |
 | <a name="input_network_model"></a> [network\_model](#input\_network\_model) | The network model. | `string` | `"virtio"` | no |

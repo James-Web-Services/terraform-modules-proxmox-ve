@@ -270,9 +270,16 @@ variable "network_firewall_enabled" {
   default     = true
 }
 
+variable "create_network_device" {
+  description = "Whether to create a default network device."
+  type        = bool
+  default     = true
+}
+
 variable "network_bridge" {
   description = "The network bridge."
   type        = string
+  default     = "vmbr0"
 }
 
 variable "network_mac_address" {

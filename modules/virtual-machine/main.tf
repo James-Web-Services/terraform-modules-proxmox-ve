@@ -98,11 +98,15 @@ resource "proxmox_virtual_environment_vm" "this" {
     floating  = var.memory_ballooning ? var.memory : 0
   }
 
-  network_device {
-    bridge      = var.network_bridge
-    mac_address = var.network_mac_address
-    model       = var.network_model
-    firewall    = var.network_firewall_enabled
+  dynamic "network_device" {
+    for_each = var.create_network_device ? [1] : []
+
+    content {
+      bridge      = var.network_bridge
+      mac_address = var.network_mac_address
+      model       = var.network_model
+      firewall    = var.network_firewall_enabled
+    }
   }
 
   dynamic "cdrom" {
