@@ -26,12 +26,12 @@ output "node_name" {
 
 output "ipv4_address" {
   description = "The IPv4 address."
-  value       = one(proxmox_virtual_environment_vm.this.ipv4_addresses[local.ipv4_index])
+  value       = try(one(proxmox_virtual_environment_vm.this.ipv4_addresses[local.ipv4_index]), null)
 }
 
 output "mac_address" {
   description = "The MAC address."
-  value       = proxmox_virtual_environment_vm.this.mac_addresses[local.ipv4_index]
+  value       = try(proxmox_virtual_environment_vm.this.mac_addresses[local.ipv4_index], null)
 }
 
 output "user_cloud_init_snippet_file_name" {

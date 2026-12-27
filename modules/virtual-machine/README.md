@@ -42,6 +42,7 @@ No modules.
 | <a name="input_cloud_init_datastore_id"></a> [cloud\_init\_datastore\_id](#input\_cloud\_init\_datastore\_id) | The datastore ID for the cloud-init disk. | `string` | `null` | no |
 | <a name="input_cpu_cores"></a> [cpu\_cores](#input\_cpu\_cores) | The number of CPU cores to assign. | `number` | n/a | yes |
 | <a name="input_cpu_type"></a> [cpu\_type](#input\_cpu\_type) | The CPU type. | `string` | `"x86-64-v2-AES"` | no |
+| <a name="input_create_network_device"></a> [create\_network\_device](#input\_create\_network\_device) | Whether to create a default network device. | `bool` | `true` | no |
 | <a name="input_custom_user_cloud_init"></a> [custom\_user\_cloud\_init](#input\_custom\_user\_cloud\_init) | Custom user cloud-init in HCL format to be merged with the defaults. | `map(any)` | `{}` | no |
 | <a name="input_custom_user_cloud_init_enabled"></a> [custom\_user\_cloud\_init\_enabled](#input\_custom\_user\_cloud\_init\_enabled) | Whether to enable custom user cloud-init snippet file. | `bool` | `true` | no |
 | <a name="input_datastore_id"></a> [datastore\_id](#input\_datastore\_id) | The datastore ID for all disks. This includes the root disk, EFI disk, and any additional disks. If a datastore ID is specified for a specific resource, that datastore ID will be used instead. | `string` | `"local-lvm"` | no |
@@ -74,13 +75,13 @@ No modules.
 | <a name="input_firewall_rules"></a> [firewall\_rules](#input\_firewall\_rules) | List of firewall rules. | <pre>list(object({<br/>    comment        = string<br/>    enabled        = optional(bool, true)<br/>    iface          = optional(string, "net0")<br/>    security_group = optional(string)<br/>    proto          = optional(string)<br/>    macro          = optional(string)<br/>    type           = optional(string)<br/>    action         = optional(string)<br/>    source         = optional(string)<br/>    sport          = optional(string)<br/>    dest           = optional(string)<br/>    dport          = optional(string)<br/>    log            = optional(string)<br/>  }))</pre> | `[]` | no |
 | <a name="input_host_pci"></a> [host\_pci](#input\_host\_pci) | Host PCI to pass through to the virtual machine. | <pre>map(object({<br/>    device  = string<br/>    id      = optional(string)<br/>    mapping = optional(string)<br/>    pcie    = optional(bool, false)<br/>    rombar  = optional(bool, true)<br/>    xvga    = optional(bool, false)<br/>  }))</pre> | `{}` | no |
 | <a name="input_ipv4_address"></a> [ipv4\_address](#input\_ipv4\_address) | The IPv4 address. | `string` | `"dhcp"` | no |
-| <a name="input_ipv4_cidr_prefix"></a> [ipv4\_cidr\_prefix](#input\_ipv4\_cidr\_prefix) | The prefix of the CIDR block used to match the IPv4 address. | `string` | `"10.30"` | no |
+| <a name="input_ipv4_cidr_prefix"></a> [ipv4\_cidr\_prefix](#input\_ipv4\_cidr\_prefix) | The prefix of the CIDR block used to match the IPv4 address. | `string` | `"10.219"` | no |
 | <a name="input_ipv4_gateway"></a> [ipv4\_gateway](#input\_ipv4\_gateway) | The IPv4 gateway. | `string` | `null` | no |
 | <a name="input_machine"></a> [machine](#input\_machine) | The machine type. | `string` | `"q35"` | no |
 | <a name="input_memory"></a> [memory](#input\_memory) | The amount of memory to assign (in MiB). | `number` | n/a | yes |
 | <a name="input_memory_ballooning"></a> [memory\_ballooning](#input\_memory\_ballooning) | Whether to enable memory ballooning. | `bool` | `true` | no |
 | <a name="input_name"></a> [name](#input\_name) | The name of the virtual machine. | `string` | n/a | yes |
-| <a name="input_network_bridge"></a> [network\_bridge](#input\_network\_bridge) | The network bridge. | `string` | n/a | yes |
+| <a name="input_network_bridge"></a> [network\_bridge](#input\_network\_bridge) | The network bridge. | `string` | `"vmbr0"` | no |
 | <a name="input_network_firewall_enabled"></a> [network\_firewall\_enabled](#input\_network\_firewall\_enabled) | Whether to enable the firewall on the network interface. | `bool` | `true` | no |
 | <a name="input_network_mac_address"></a> [network\_mac\_address](#input\_network\_mac\_address) | The MAC address. | `string` | `null` | no |
 | <a name="input_network_model"></a> [network\_model](#input\_network\_model) | The network model. | `string` | `"virtio"` | no |
