@@ -1,12 +1,12 @@
 locals {
   # This finds the index of the first IPv4 address that starts with the specified prefix.
   # We use this index to get the corresponding MAC address and IPv4 address.
-  ipv4_index = one([
+  ipv4_indexes = [
     for i, lst in proxmox_virtual_environment_vm.this.ipv4_addresses : i
-    if anytrue([
-      for ip in lst : startswith(ip, var.ipv4_cidr_prefix)
-    ])
-  ])
+    if anytrue([for ip in lst : startswith(ip, var.ipv4_cidr_prefix)])
+  ]
+
+  ipv4_index = try(local.ipv4_indexes[0], null)
 }
 
 output "id" {
