@@ -222,7 +222,7 @@ variable "agent_enabled" {
 variable "ipv4_cidr_prefix" {
   description = "The prefix of the CIDR block used to match the IPv4 address."
   type        = string
-  default     = "10.30"
+  default     = "10.219"
 }
 
 variable "startup_order" {
